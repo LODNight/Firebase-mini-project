@@ -1,0 +1,39 @@
+# ==========================================
+# FIREBASE CONFIG (chứa API key — gitignore)
+# ==========================================
+frontend/admin/js/firebase-config.js
+frontend/user/js/firebase-config.js
+
+# ==========================================
+# BACKEND SECRETS
+# ==========================================
+backend/.env
+backend/serviceAccountKey.json
+backend/__pycache__/
+backend/venv/
+backend/.venv/
+backend/*.pyc
+backend/*.pyo
+backend/.pytest_cache/
+
+# ==========================================
+# OS
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# EDITOR
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ==========================================
+# NODE (nếu dùng build tool sau này)
+# ==========================================
+node_modules/
+dist/
+.npm

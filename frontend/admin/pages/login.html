@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập & Đăng ký</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome cho Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+
+<body>
+
+    <!-- Container chứa toàn bộ nội dung -->
+    <div class="auth-card">
+        <div class="row g-0 h-100">
+            <!-- Nửa bên trái: Hình ảnh & Lời chào (Ẩn trên màn hình nhỏ) -->
+            <div class="col-md-5 auth-image-side d-none d-md-flex">
+                <div class="auth-image-content text-center">
+                    <h2 class="mb-4 fw-bold">Chào mừng trở lại!</h2>
+                    <p class="fs-5">Đăng kí & Đăng nhập nhanh với Bootstrap</p>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3252/3252726.png" alt="Illustration"
+                        class="img-fluid mt-4" style="max-width: 150px; opacity: 0.9;">
+                </div>
+            </div>
+
+            <!-- Nửa bên phải: Form Đăng nhập / Đăng ký -->
+            <div class="col-md-7 auth-form-side">
+
+                <!-- Nút chuyển đổi Tab -->
+                <ul class="nav nav-pills justify-content-center mb-4" id="authTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="login-tab" data-bs-toggle="pill"
+                            data-bs-target="#login-content" type="button" role="tab">Đăng nhập</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="register-tab" data-bs-toggle="pill"
+                            data-bs-target="#register-content" type="button" role="tab">Đăng ký mới</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="authTabsContent">
+
+                    <!-- TAB ĐĂNG NHẬP -->
+                    <div class="tab-pane fade show active" id="login-content" role="tabpanel">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold text-dark">Đăng Nhập</h3>
+                            <p class="text-muted">Vui lòng nhập thông tin để tiếp tục</p>
+                        </div>
+
+                        <form id="loginForm" onsubmit="handleLogin(event)">
+                            <!-- Tên đăng nhập / Email với Floating Label -->
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control rounded-pill px-4" id="loginEmail"
+                                    placeholder="name@example.com" required>
+                                <label for="loginEmail" class="ms-2">Địa chỉ Email</label>
+                            </div>
+
+                            <!-- Mật khẩu -->
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="password" class="form-control rounded-pill px-4" id="loginPassword"
+                                    placeholder="Password" required>
+                                <label for="loginPassword" class="ms-2">Mật khẩu</label>
+                                <!-- Icon con mắt -->
+                                <i class="fa-regular fa-eye-slash password-toggle pe-3"
+                                    onclick="togglePassword('loginPassword', this)"></i>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4 px-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label text-muted small" for="rememberMe">
+                                        Ghi nhớ tôi
+                                    </label>
+                                </div>
+                                <a href="#" class="text-decoration-none small text-primary">Quên mật khẩu?</a>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100 text-white shadow-sm mb-3">ĐĂNG
+                                NHẬP</button>
+                        </form>
+                    </div>
+
+                    <!-- TAB ĐĂNG KÝ -->
+                    <div class="tab-pane fade" id="register-content" role="tabpanel">
+                        <div class="text-center mb-4">
+                            <h3 class="fw-bold text-dark">Tạo Tài Khoản</h3>
+                            <p class="text-muted">Tham gia cùng chúng tôi ngay hôm nay</p>
+                        </div>
+
+                        <form id="registerForm">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control rounded-pill px-4" id="regName"
+                                    placeholder="Họ và Tên" required>
+                                <label for="regName" class="ms-2">Họ và Tên</label>
+                            </div>
+
+                            <div class="form-floating mb-3">
+                                <input type="email" class="form-control rounded-pill px-4" id="regEmail"
+                                    placeholder="name@example.com" required>
+                                <label for="regEmail" class="ms-2">Địa chỉ Email</label>
+                            </div>
+
+                            <div class="form-floating mb-3 position-relative">
+                                <input type="password" class="form-control rounded-pill px-4" id="regPassword"
+                                    placeholder="Password" required>
+                                <label for="regPassword" class="ms-2">Mật khẩu</label>
+                                <i class="fa-regular fa-eye-slash password-toggle pe-3"
+                                    onclick="togglePassword('regPassword', this)"></i>
+                            </div>
+
+                            <div class="form-floating mb-4 position-relative">
+                                <input type="password" class="form-control rounded-pill px-4" id="regConfirmPassword"
+                                    placeholder="Confirm Password" required>
+                                <label for="regConfirmPassword" class="ms-2">Xác nhận mật khẩu</label>
+                                <i class="fa-regular fa-eye-slash password-toggle pe-3"
+                                    onclick="togglePassword('regConfirmPassword', this)"></i>
+                            </div>
+
+                            <button type="submit" id="btnRegister"
+                                class="btn btn-primary-custom w-100 text-white shadow-sm mb-3">ĐĂNG KÝ TÀI
+                                KHOẢN</button>
+                        </form>
+                    </div>
+
+                    <!-- Phần dùng chung: Đăng nhập bằng mạng xã hội -->
+                    <div class="divider-text text-muted small">hoặc tiếp tục với</div>
+                    <div class="d-flex justify-content-center gap-3">
+                        <button class="btn social-login-btn px-4 shadow-sm">
+                            <i class="fa-brands fa-google text-danger me-2"></i> Google
+                        </button>
+                        <button class="btn social-login-btn px-4 shadow-sm">
+                            <i class="fa-brands fa-facebook-f text-primary me-2"></i> Facebook
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Thông báo -->
+    <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+        <div id="actionToast" class="toast align-items-center text-white border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-bold" id="toastMessage">
+                    <!-- Nội dung thông báo khi chạy JS -->
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"
+                    aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Tính năng Ẩn/Hiện mật khẩu
+        function togglePassword(inputId, iconElement) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                iconElement.classList.remove('fa-eye-slash');
+                iconElement.classList.add('fa-eye');
+            } else {
+                input.type = "password";
+                iconElement.classList.remove('fa-eye');
+                iconElement.classList.add('fa-eye-slash');
+            }
+        }
+    </script>
+    <script src="../js/login.js" type="module"></script>
+</body>
+
+</html>
