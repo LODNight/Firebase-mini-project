@@ -1,4 +1,5 @@
 import { logout, onAuthChanged } from "./auth.js";
+import { renderUsers } from "./user.js";
 
 // ==================================
 // Auth Guard: Nếu chưa đăng nhập → về trang login
@@ -67,27 +68,36 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Khởi tạo dữ liệu bảng
-    renderUsers();
-    renderProducts();
+    renderUsers();    // Lấy dữ liệu từ Firebase Firestore
+    renderProducts(); // Vẫn dùng mock data (chưa có Firestore)
     updateDashboardStats();
 });
 
-function showMessage(message) {
-    document.getElementById('toastMessageBody').innerHTML =
-        `<i class="fas fa-check-circle me-2"></i> ${message}`;
+window.showMessage = function(message, type = 'success') {
+    // Lazy-init toast nếu chưa sẵn sàng
+    if (!toastInstance) {
+        const el = document.getElementById('successToast');
+        if (el) toastInstance = new bootstrap.Toast(el, { delay: 3000 });
+    }
+    const body = document.getElementById('toastMessageBody');
+    const toast = document.getElementById('successToast');
+    const icon = type === 'error' ? 'fa-times-circle' : type === 'warning' ? 'fa-exclamation-circle' : 'fa-check-circle';
+    const bgClass = type === 'error' ? 'bg-danger' : type === 'warning' ? 'bg-warning text-dark' : 'bg-success';
+    toast.className = `toast align-items-center text-white ${bgClass} border-0 shadow`;
+    body.innerHTML = `<i class="fas ${icon} me-2"></i> ${message}`;
     toastInstance.show();
-}
+};
 
-function showConfirm(message, callback) {
+window.showConfirm = function(message, callback) {
     document.getElementById('confirmDeleteBody').innerText = message;
     confirmCallback = callback;
     confirmModalInstance.show();
-}
+};
 
 // ==================================
 // Dashboard Stats
 function updateDashboardStats() {
-    document.getElementById('stat-users').innerText = users.length;
+    // stat-users được cập nhật bởi user.js sau khi tải từ Firestore
     document.getElementById('stat-products').innerText = products.length;
 }
 
